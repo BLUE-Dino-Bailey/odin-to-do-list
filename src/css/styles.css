@@ -1,0 +1,67 @@
+:root{
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    --main-color: #DDDDDD;
+    --sec-color: #CB2957;
+    --sec-color-light: #e097aca1;
+    --third-color: #EEEEEE;
+    --fourth-color: #000000;
+}
+
+body{
+    height: 100vh;
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+}
+
+.main-panel{
+    background-color: var(--main-color);
+    
+    grid-column: 2;
+}
+
+.side-panel{
+    background-color: var(--sec-color);
+
+    grid-column: 1;
+
+    padding: 12px;
+}
+
+.create-project > button{
+    width: 100%;
+    height: 50px;
+    background-color: var(--sec-color-light);
+    color: var(--third-color);
+    font-size: 16px;
+    font-weight: 600;
+    
+    border: none;
+    border-radius: 16px;
+}
+
+dialog[open]{
+    display: flex;
+    flex-direction: column;
+    gap: 12;
+    text-align: center;
+
+    form{
+        display: flex;
+        flex-direction: column;
+        gap: 12;
+
+        label{
+            display: flex;
+            flex-direction: column;
+            gap: 12;
+            text-align: left;
+        }
+    }
+}

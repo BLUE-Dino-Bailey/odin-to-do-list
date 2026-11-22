@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo or not Todo</title>
+</head>
+<body>
+    <div class="side-panel">
+        <div> Greetings User</div>
+        <div class="create-project">
+            <button id="mProject">Add Project</button>
+        </div>
+    </div>
+    <div class="main-panel">
+
+    </div>
+    <dialog class="m-project-modal" id="m-project-modal">
+        <div>
+            <h2>Create Project</h2>
+        </div>
+        <form>
+            <label>
+                Project Name:
+                <input id="m-project-n" type="Text" placeholder="Enter Project Name">
+            </label>
+            <label>
+                Description: 
+                <textarea id="m-project-d" rows="4" cols="30" placeholder="Describe your project"></textarea>
+            </label>
+            
+        </form>
+        <div class="create-project">
+            <button id="m-create-project">Create</button>
+            <button id="closeModal">Cancel</button>
+        </div>
+    </dialog>
+</body>
+</html>
