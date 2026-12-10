@@ -8,12 +8,25 @@
 <body>
     <div class="side-panel">
         <div> Greetings User</div>
-        <div class="create-project">
+        <div class="create-project side-panel-btn">
             <button id="mProject">Add Project</button>
+        </div>
+        <div class="projects-container">
+            <div class="project-tabs"  >
+                <h3>Projects</h3>
+            </div>
+            <div class="projects-panel" id="projects-panel">
+
+            </div>
+        </div>
+        <div class="side-panel-btn">
+            <button id="o-settings-modal">Settings</button>
         </div>
     </div>
     <div class="main-panel">
-
+        <div class="todo-content" id="content">
+            <h1>Your Projects will be displayed here</h1>
+        </div>
     </div>
     <dialog class="m-project-modal" id="m-project-modal">
         <div>
@@ -28,12 +41,57 @@
                 Description: 
                 <textarea id="m-project-d" rows="4" cols="30" placeholder="Describe your project"></textarea>
             </label>
-            
+            <div class="create-project">
+                <button id="m-cr-project" type="button">Create</button>
+                <button id="closeModal" type="button">Cancel</button>
+            </div>
         </form>
-        <div class="create-project">
-            <button id="m-create-project">Create</button>
-            <button id="closeModal">Cancel</button>
+    </dialog>
+    <dialog class="m-todo-modal" id="m-todo-modal">
+        <div>
+            <h2>Create Todo</h2>
         </div>
+        <form>
+            <label>
+                Title:
+                <input id="m-todo-title" type="Text" placeholder="Enter Project Name">
+            </label>
+            <label>
+                Description: 
+                <textarea id="m-todo-description" rows="4" cols="30" placeholder="Describe your project"></textarea>
+            </label>
+            <label>
+                Tasks:
+                <ol id="task-list">
+                    <!--Tasks will go here-->
+                </ol>
+                <input id="m-add-task" type="Text" placeholder="Enter Project Name">
+                <button id="append-task" type="button">Add Task</button>
+            </label>
+            <label>
+                Priority:
+                <input id="m-priority" type="checkbox" placeholder="Enter Project Name">
+            </label>
+            <label>
+                Due Date: <label id="todo-due-date-label"></label>
+                <input id="m-todo-due-date" type="date">
+            </label>
+            <div class="create-project">
+                <button id="m-create-todo" type="button">Create</button>
+                <button id="close-todo-Modal" type="button">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog class="settings-modal" id="settings-modal">
+        <div>
+            <h2>Settings</h2>
+        </div>
+        <form>
+            <div class="create-project">
+                <button id="clear-storage" type="button">Clear Storage</button>
+                <button id="close-settings-modal" type="button">Cancel</button>
+            </div>
+        </form>
     </dialog>
 </body>
 </html>

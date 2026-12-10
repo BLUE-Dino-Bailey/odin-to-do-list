@@ -12,6 +12,12 @@ export default {
     devtool: "eval-source-map",
     devServer: {
         watchFiles: ["./src/template.html"],
+        hot: false,
+        liveReload: false,
+        client: {
+            overlay: true,
+            logging: "verbose",
+        }
     },
     plugins: [
         new HtmlWebpackPlugin({
