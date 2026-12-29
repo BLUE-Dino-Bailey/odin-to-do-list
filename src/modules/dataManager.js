@@ -27,6 +27,7 @@ export function collectProjects(){
 };
 
 export function setLocalStorage(projects){
+    clearLocalStorage();
     const userData = {
         projects: projects
     };

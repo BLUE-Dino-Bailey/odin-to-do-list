@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=settings,cancel" />
     <title>Todo or not Todo</title>
 </head>
 <body>
@@ -65,7 +66,7 @@
                 <ol id="task-list">
                     <!--Tasks will go here-->
                 </ol>
-                <input id="m-add-task" type="Text" placeholder="Enter Project Name">
+                <input id="m-add-task" type="Text" placeholder="Enter Task">
                 <button id="append-task" type="button">Add Task</button>
             </label>
             <label>
@@ -76,7 +77,7 @@
                 Due Date: <label id="todo-due-date-label"></label>
                 <input id="m-todo-due-date" type="date">
             </label>
-            <div class="create-project">
+            <div class="modal-btns">
                 <button id="m-create-todo" type="button">Create</button>
                 <button id="close-todo-Modal" type="button">Cancel</button>
             </div>
@@ -87,9 +88,56 @@
             <h2>Settings</h2>
         </div>
         <form>
-            <div class="create-project">
+            <div class="modal-btns">
                 <button id="clear-storage" type="button">Clear Storage</button>
                 <button id="close-settings-modal" type="button">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog class="project-settings" id="project-settings">
+        <div>
+            <h2>Project Settings</h2>
+        </div>
+        <form>
+            <div class="modal-btns">
+                <button id="delete-project" type="button">Delete Project</button>
+                <button id="close-project-settings-modal" type="button">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog class="todo-settings" id="todo-settings">
+        <div>
+            <h2>Todo Settings</h2>
+        </div>
+        <form>
+            <label>
+                Title:
+                <input id="settings-todo-title" type="Text" placeholder="Enter Todo Name">
+            </label>
+            <label>
+                Description: 
+                <textarea id="settings-todo-description" rows="4" cols="30" placeholder="Describe your project"></textarea>
+            </label>
+            <label>
+                Tasks:
+                <ol id="settings-task-list">
+                    <!--Tasks will go here-->
+                </ol>
+                <input id="settings-add-task" type="Text" placeholder="Enter Task">
+                <button id="settings-append-task" type="button">Add Task</button>
+            </label>
+            <label>
+                Priority:
+                <input id="settings-todo-priority" type="checkbox" placeholder="Enter Project Name">
+            </label>
+            <label>
+                Due Date: <label id="todo-due-date-label"></label>
+                <input id="settings-todo-due-date" type="date">
+            </label>
+            <div class="modal-btns">
+                <button id="save-todo" type="button">Save</button>
+                <button id="delete-todo" type="button">Delete</button>
+                <button id="close-todo-settings-modal" type="button">Cancel</button>
             </div>
         </form>
     </dialog>

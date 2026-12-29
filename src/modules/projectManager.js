@@ -62,6 +62,9 @@ export class Projects{
     }
 
     checkProjectTodos(pid, tid){
+        if(this.#projects == undefined){
+                return;
+            }
         console.log("========================");
         for(let i = 0 ; i < this.#projects.length ; i++){
             if(this.#projects[i].id == pid){
@@ -106,5 +109,48 @@ export class Projects{
         }
         return this.#projects;
 
+    }
+
+    deleteProject(id){
+        for(let i = 0 ; i < this.#projects.length ; i++){
+            if(this.#projects[i].id == id){
+                this.#projects.splice(i, 1);
+                console.log("After Deletion");
+                console.log(this.#projects);
+            }
+        }
+        return;
+    }
+
+    editTodo(pid, tid, title, desc, tasks, priority, date){
+        for(let i = 0 ; i < this.#projects.length ; i++){
+            if(this.#projects[i].id = pid){
+                for(let k = 0 ; k < this.#projects[i].todos ; k++){
+                    if(this.#projects[i].id == tid){
+                        this.#projects[i].todos[k].title = title;
+                        this.#projects[i].todos[k].description = desc;
+                        this.#projects[i].todos[k].tasks = tasks;
+                        this.#projects[i].todos[k].priority = priority;
+                        this.#projects[i].todos[k].dueDate = date;
+                    }
+                }
+            } 
+        }
+        return;
+    }
+
+    deleteTodo(pid, tid){
+        for(let i = 0 ; i < this.#projects.length ; i++){
+            if(this.#projects[i].id = pid){
+                for(let k = 0 ; k < this.#projects[i].todos.length ; k++){
+                    if(this.#projects[i].todos[k].id == tid){
+                        this.#projects[i].todos.splice(k, 1);
+                        console.log("After Deletion");
+                        console.log(this.#projects);
+                    }
+                }
+            } 
+        }
+        return;
     }
 };

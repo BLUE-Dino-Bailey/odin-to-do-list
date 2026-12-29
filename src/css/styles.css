@@ -36,6 +36,7 @@ body{
 }
 
 .todo-content{
+    text-align: center;
     height: 100%;
     width: max;
 
@@ -93,6 +94,12 @@ dialog[open]{
     }
 }
 
+li{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
 .projects-container{
     text-align: center;
     background-color: var(--sec-color-light);
@@ -104,11 +111,31 @@ dialog[open]{
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-
-    height: 40px;
+    margin: 0 8px 0 8px;
+    height: 60px;
     align-items: center;
+    gap: 6px;
 
     .create-todo-button{
+        
+    }
 
+    span{
+        font-size: 18px;
+    }
+}
+
+.project-group{
+    gap: 12px;
+}
+
+.todo-group{
+    display: flex;
+    justify-content: space-between;
+    margin: 0 8px 0 8px;
+    align-items: center;
+    gap: 6px;
+    span{
+        font-size: 18px;
     }
 }

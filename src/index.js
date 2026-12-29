@@ -12,6 +12,8 @@ const projects = new Projects();
 projects.setProjects(collectProjects());
 projects.checkProjectTodos(1,1);
 
+//clearLocalStorage();
+
 DisplayProjectTabs();
 
 const settingsMBtn = document.querySelector("#o-settings-modal");
@@ -24,6 +26,9 @@ const oTodoBtn = document.querySelectorAll("#cr-todo-btn");
 const cTodoBtn = document.querySelector("#close-todo-Modal");
 const crTodoBtn = document.querySelector("#m-create-todo");
 const addTaskBtn = document.querySelector("#append-task");
+const cPSett = document.querySelector("#close-project-settings-modal");
+const cTSett = document.querySelector("#close-todo-settings-modal");
+
 let tasks = [/*"This is the first Task", "This is the second Task"*/];
 
 settingsMBtn.addEventListener("click", () => {
@@ -48,6 +53,29 @@ oProjectMBtn.addEventListener("click", () => {
 cProjectMBtn.addEventListener("click", () => {
     const modal = document.querySelector("#m-project-modal");
     modal.close();
+});
+
+//close project settings
+cPSett.addEventListener("click", () => {
+    const pSettModal = document.querySelector("#project-settings");
+    pSettModal.close();
+});
+
+//close todo settings
+cTSett.addEventListener("click", () => {
+    const tSettModal = document.querySelector("#todo-settings");
+    tSettModal.close();
+
+    const title = document.querySelector("#settings-todo-title");
+    const description = document.querySelector("#settings-todo-description");
+    const taskList = document.querySelector("#settings-task-list");
+    //const priority = document.querySelector("#settings-todo-priority");
+    const date = document.querySelector("#settings-todo-due-date");
+
+    title.value = "";
+    description.value = "";
+    taskList.replaceChildren();
+    date.value = "";
 });
 
 //Create the project
@@ -162,11 +190,32 @@ function DisplayProjectTabs(){
             createTodo.id = "cr-todo-btn";
             createTodo.dataset.projectId = projectsList[i].id; //data-project-id
             console.log(`Project ID: ${projectsList[i].id}`);
+
+            let settDiv = document.createElement("div");
+            let settings = document.createElement("span");
+            settings.innerHTML = "settings";
+            settings.classList.add("material-symbols-outlined");
+            settDiv.appendChild(settings);
             
             tab.appendChild(projectName);
             tab.appendChild(createTodo);
+            tab.appendChild(settDiv);
             projectGroup.appendChild(tab);
             projectTabs.appendChild(projectGroup);
+
+            settDiv.addEventListener("click", () => {
+                const pSettModal = document.querySelector("#project-settings");
+                // pSettModal.setAttribute(`data-project-id`,`${projectsList[i].id}`);
+                pSettModal.showModal();
+
+                const delProject = document.querySelector("#delete-project");
+                delProject.addEventListener("click", () => {
+                    projects.deleteProject(projectsList[i].id);
+                    setLocalStorage(projects.getProjects());
+                    pSettModal.close();
+                    DisplayProjectTabs();
+                });
+            });
 
             createTodos(projectsList[i].id);
         }
@@ -203,12 +252,113 @@ function createTodos(projectid){
         Tab.dataset.todoId = todos[i].id;
         //let todoEdit = document.createElement("div");
         //todoEdit.textContent = "*";
-        Tab.appendChild(title)
-        todoGroup.appendChild(Tab)
+        let settDiv = document.createElement("div");
+        let settings = document.createElement("span");
+        settings.innerHTML = "settings";
+        settings.classList.add("material-symbols-outlined");
+        settDiv.appendChild(settings);
+        Tab.appendChild(title);
+        todoGroup.appendChild(Tab);
+        todoGroup.appendChild(settDiv);
 
         Tab.addEventListener("click", () => {
             displayTodo(projectid, todos[i].id);
         });
+
+        /* settDiv.addEventListener("click", () => {
+            projectSettModel
+        }) */
+
+        settDiv.addEventListener("click", () => {
+                const tSettModal = document.querySelector("#todo-settings");
+                // pSettModal.setAttribute(`data-project-id`,`${projectsList[i].id}`);
+                tSettModal.showModal();
+
+                const title = document.querySelector("#settings-todo-title");
+                const description = document.querySelector("#settings-todo-description");
+                const taskList = document.querySelector("#settings-task-list");
+                const priority = document.querySelector("#settings-todo-priority");
+                const date = document.querySelector("#settings-todo-due-date");
+
+                title.value = todos[i].title;
+                description.value = todos[i].description;
+                if(todos[i].priority){
+                    priority.checked == true;
+                }
+                date.value = todos[i].dueDate;
+                
+                let nTasks = [];
+                nTasks = todos[i].tasks;
+
+                for(let t = 0 ; t < todos[i].tasks.length ; t++){
+                    let taskItem = document.createElement("li");
+                    taskItem.textContent = todos[i].tasks[t];
+
+                    let deleteTaskDiv = document.createElement("div");
+                    let deleteIcon = document.createElement("span");
+                    deleteIcon.innerHTML = "cancel";
+                    deleteIcon.classList.add("material-symbols-outlined");
+                    deleteTaskDiv.appendChild(deleteIcon);
+                    deleteTaskDiv.setAttribute(`data-task`, todos[i].tasks[t]);
+                    taskItem.appendChild(deleteTaskDiv);
+                    taskList.appendChild(taskItem);
+
+                    deleteTaskDiv.addEventListener("click", () => {
+                        for(let g = 0 ; g < nTasks.length ; g++){
+                            if(nTasks[g] == deleteTaskDiv.dataset.task){
+                                nTasks.splice(g, 1);
+                            }
+                        }
+                        deleteTaskDiv.parentElement.remove();
+                    });
+                }
+
+                const addTask = document.querySelector("#settings-append-task");
+                addTask.addEventListener("click", () => {
+                    const taskField = document.querySelector("#settings-add-task");
+                    
+                    let taskItem = document.createElement("li");
+                    taskItem.textContent = taskField.value;
+                    nTasks.push(taskField.value);
+
+                    let deleteTaskDiv = document.createElement("div");
+                    let deleteIcon = document.createElement("span");
+                    deleteIcon.innerHTML = "cancel";
+                    deleteIcon.classList.add("material-symbols-outlined");
+                    deleteTaskDiv.appendChild(deleteIcon);
+                    deleteTaskDiv.setAttribute(`data-task`, taskField.value);
+                    taskItem.appendChild(deleteTaskDiv);
+                    taskList.appendChild(taskItem);
+
+                    console.log("Task input:", taskField.value);
+                    console.log("Task list:", taskList);
+                    console.log("Tasks:", nTasks);
+                });
+
+                const delProject = document.querySelector("#delete-todo");
+                delProject.addEventListener("click", () => {
+                    projects.deleteTodo(projectid, todos[i].id);
+                    setLocalStorage(projects.getProjects());
+                    tSettModal.close();
+                    DisplayProjectTabs();
+                    title.value = "";
+                    description.value = "";
+                    taskList.replaceChildren();
+                    date.value = "";
+                });
+
+                const savebtn = document.querySelector("#save-todo");
+                savebtn.addEventListener("click", () => {
+                    projects.editTodo(projectid, todos[i].id, title.value.trim(), description.value.trim(), nTasks, priority.value, date);
+                    console.log(`Saved, new tasks: ${nTasks}`);
+                    setLocalStorage(projects.getProjects());
+                    tSettModal.close();
+                    title.value = "";
+                    description.value = "";
+                    taskList.replaceChildren();
+                    date.value = "";
+                });
+            });
     } 
     projectGroup.appendChild(todoGroup);
 }
